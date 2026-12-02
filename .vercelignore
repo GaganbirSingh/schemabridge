@@ -1,0 +1,7 @@
+.git
+.env
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+backend/*.db
+backend/.dev_master_key

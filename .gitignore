@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/schemabridge.db
+backend/*.db
+backend/.dev_master_key
+frontend/node_modules/
+
+.DS_Store
+*.tsbuildinfo
+
+# personal deploy notes (kept local, not pushed)
+docs/DEPLOY.md

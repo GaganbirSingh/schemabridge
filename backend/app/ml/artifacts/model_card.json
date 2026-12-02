@@ -1,0 +1,92 @@
+{
+  "name": "SchemaBridge column matcher",
+  "version": "sb-match-v1.20261202",
+  "trained_at": "2026-12-02T15:23:28+00:00",
+  "algorithm": "Gradient-boosted decision trees (scikit-learn HistGradientBoostingClassifier) scoring every source/target column pair, followed by one-to-one Hungarian assignment",
+  "features": [
+    "name_ratio",
+    "name_token_set",
+    "name_partial",
+    "name_jw",
+    "token_jaccard",
+    "concept_jaccard",
+    "concept_any",
+    "last_token_match",
+    "src_known",
+    "tgt_known",
+    "type_equal",
+    "type_group_equal",
+    "both_date",
+    "both_numeric",
+    "null_diff",
+    "unique_diff",
+    "len_diff",
+    "len_std_diff",
+    "pattern_l1",
+    "pattern_cos",
+    "same_top_pattern",
+    "value_jaccard",
+    "value_containment",
+    "digit_overlap",
+    "range_overlap",
+    "char_mix_l1",
+    "case_diff",
+    "distinct_ratio",
+    "name_gap_row",
+    "name_gap_col",
+    "value_gap_row",
+    "pattern_gap_row"
+  ],
+  "n_features": 32,
+  "training_data": {
+    "source": "Synthetic legacy/modern table pairs generated with Faker",
+    "domains": [
+      "customers",
+      "orders",
+      "products",
+      "employees",
+      "finance",
+      "support",
+      "inventory",
+      "logistics"
+    ],
+    "table_pairs": 314,
+    "column_pairs": 30259,
+    "positive_pairs": 2624
+  },
+  "evaluation": {
+    "protocol": "Trained without the logistics, support domains, tested only on them (unseen domains)",
+    "threshold": 0.4,
+    "model": {
+      "precision": 0.9908,
+      "recall": 0.9878,
+      "f1": 0.9893,
+      "top1_accuracy": 0.9817,
+      "roc_auc": 0.9997,
+      "avg_precision": 0.9979
+    },
+    "baseline_name_only": {
+      "precision": 0.9549,
+      "recall": 0.7104,
+      "f1": 0.8147,
+      "top1_accuracy": 0.7683
+    }
+  },
+  "thresholds": {
+    "auto_accept_suggestion": 0.85,
+    "minimum_match": 0.4
+  },
+  "limitations": [
+    "Trained on synthetic data; real legacy systems can contain naming habits the generator does not produce.",
+    "The held-out test domains are unseen, but they share many column concepts (ids, dates, contact fields) with training domains, so real-world accuracy will be lower than the test score.",
+    "Works on one source table and one target table at a time.",
+    "Value-based evidence needs at least a few dozen rows per column.",
+    "Category code mappings (e.g. 1 -> 'new') are inferred from frequency order and must be reviewed."
+  ],
+  "library_versions": {
+    "scikit-learn (training)": "1.9.1",
+    "numpy (training + serving)": "2.5.3"
+  },
+  "train_seconds": 38.9,
+  "serving": "trees exported to numpy arrays; the web app needs no scikit-learn or scipy"
+}

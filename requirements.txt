@@ -1,0 +1,11 @@
+# Runtime dependencies (Vercel installs these; keep the bundle small)
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
+argon2-cffi==25.1.0
+cryptography==50.0.1
+numpy==2.5.3
+RapidFuzz==3.14.7
+duckdb==2.0.1

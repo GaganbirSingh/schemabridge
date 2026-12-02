@@ -1,0 +1,8 @@
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+frontend/dist
+backend/*.db
+backend/.dev_master_key
+.env
+.git
