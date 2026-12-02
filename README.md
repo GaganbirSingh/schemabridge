@@ -4,7 +4,7 @@
 
 **Map any legacy schema in seconds.** Upload a table from an old system and a table from a new system. A trained model matches every column, infers the transformations (date formats, phone shapes, id prefixes, yes/no flags, category codes), generates the migration SQL and data-quality tests, and **runs that SQL on your sample in a sandboxed DuckDB** before you can export it.
 
-> **Live demo:** `https://<your-app>.vercel.app`. Click **Try the live demo** for a no-sign-up guided tour. · Model card: `/model` · Security: `/security`
+> **Live demo:** https://schemabridge-ai.vercel.app. Click **Try the live demo** for a no-sign-up guided tour. · Model card: `/model` · Security: `/security`
 
 ## Screenshots
 
